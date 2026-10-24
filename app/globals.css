@@ -180,6 +180,21 @@
       inset 0 1px 0 rgba(255, 255, 255, 0.55);
   }
 
+  .student-hero-image {
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.2) 12%, #000 36%, #000 100%),
+      radial-gradient(ellipse 42% 72% at 14% 30%, transparent 0%, rgba(0, 0, 0, 0.42) 24%, #000 52%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.2) 12%, #000 36%, #000 100%),
+      radial-gradient(ellipse 42% 72% at 14% 30%, transparent 0%, rgba(0, 0, 0, 0.42) 24%, #000 52%);
+    mask-composite: intersect;
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+
   @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
     .glass-dropdown {
       background: rgba(255, 255, 255, 0.94);

@@ -48,9 +48,9 @@ export function InstitutionLogoSection() {
           <h2 id="institution-logos-heading" className="font-h2 text-h2 text-primary">
             Trusted by institutions
           </h2>
-          <p className="mt-4 text-body-md leading-relaxed text-on-surface-variant">
+          {/* <p className="mt-4 text-body-md leading-relaxed text-on-surface-variant">
             Our Career Assessment and counselling along with wellbeing workshops are being used by These schools.
-          </p>
+          </p> */}
         </div>
 
         <div

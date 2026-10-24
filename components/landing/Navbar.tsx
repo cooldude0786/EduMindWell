@@ -79,6 +79,12 @@ const NAV_ITEMS: NavItem[] = [
       title: card.title,
       description: card.description,
       image: card.image,
+      href:
+        card.title === 'Students'
+          ? '/student'
+          : card.title === 'Parents'
+            ? '/parent'
+            : '/professional',
     })),
   },
   {
@@ -130,6 +136,7 @@ export function Navbar() {
   const [navigationContent, setNavigationContent] = useState<NavigationContent[]>([])
   const desktopNavRef = useRef<HTMLDivElement>(null)
   const desktopDropdownRef = useRef<HTMLDivElement>(null)
+  const mobileMenuRef = useRef<HTMLDivElement>(null)
   const closeTimerRef = useRef<number | null>(null)
 
   const navItems = useMemo(() => {
@@ -159,7 +166,13 @@ export function Navbar() {
               ? '/career/counselling'
               : item.label === 'Career' && content.itemKey === 'library'
                 ? 'https://emw.edumilestones.com/global-career-library/'
-                : undefined,
+                : item.label === 'Mindset' && content.title === 'Students'
+                  ? '/student'
+                  : item.label === 'Mindset' && content.title === 'Parents'
+                    ? '/parent'
+                    : item.label === 'Mindset' && content.title === 'Teachers / Professionals'
+                      ? '/professional'
+                      : undefined,
         })),
       }
     })
@@ -269,7 +282,8 @@ export function Navbar() {
       const target = event.target as Node
       if (
         !desktopNavRef.current?.contains(target) &&
-        !desktopDropdownRef.current?.contains(target)
+        !desktopDropdownRef.current?.contains(target) &&
+        !mobileMenuRef.current?.contains(target)
       ) {
         closeDesktopDropdown()
       }
@@ -329,7 +343,11 @@ export function Navbar() {
   }
 
   const handleExternalLinkClick = (event: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    if (!href.startsWith('http')) return
+    if (!href.startsWith('http')) {
+      setMobileMenuOpen(false)
+      closeDesktopDropdown()
+      return
+    }
 
     event.preventDefault()
     window.open(href, '_blank', 'noopener,noreferrer')
@@ -396,7 +414,7 @@ export function Navbar() {
           {/* Desktop Menu */}
           <div
             ref={desktopNavRef}
-            className="hidden items-center gap-2 font-h3 font-medium text-sm md:flex"
+            className="hidden items-center gap-2 font-h3 font-medium text-sm lg:flex"
           >
             {navItems.map((item) => {
               if (item.kind === 'anchor') {
@@ -446,7 +464,7 @@ export function Navbar() {
 
           {desktopMenu && (
             <div
-              className="dropdown-scrollbar fixed left-0 right-0 top-19.5 z-40 hidden max-h-[calc(100vh-5rem)] overflow-y-auto md:block"
+              className="dropdown-scrollbar fixed left-0 right-0 top-19.5 z-40 hidden max-h-[calc(100vh-5rem)] overflow-y-auto lg:block"
             >
               <div className="w-full bg-transparent">
                 <div className="mx-auto max-w-7xl px-6 py-6">
@@ -512,7 +530,12 @@ export function Navbar() {
                                 {menuItem.showDescription !== false && <p className="mt-3 text-[14px] leading-relaxed text-slate-600">{menuItem.description}</p>}
                               </div>
                             )}
-                            {desktopMenu.label !== 'Career' && (
+                            {menuItem.href ? (
+                              <div className="mt-auto flex w-full items-center justify-between border-t border-slate-100 px-6 py-4 text-sm font-semibold text-primary">
+                                <span>Explore</span>
+                                <ArrowUpRight className="h-4 w-4" />
+                              </div>
+                            ) : desktopMenu.label !== 'Career' ? (
                               <button
                                 type="button"
                                 onClick={() => handleServiceConnect(menuItem.title)}
@@ -521,7 +544,7 @@ export function Navbar() {
                                 <span>Connect with us</span>
                                 <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                               </button>
-                            )}
+                            ) : null}
                           </>
                         )
 
@@ -554,7 +577,7 @@ export function Navbar() {
           <div className="flex items-center gap-4">
             <Button
               onClick={handleConsultationClick}
-              className="hidden md:inline-flex h-auto cursor-pointer bg-on-tertiary-container rounded-full px-6 py-2.5 text-button font-button shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:scale-[0.98] hover:bg-primary"
+              className="hidden lg:inline-flex h-auto cursor-pointer bg-on-tertiary-container rounded-full px-6 py-2.5 text-button font-button shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:scale-[0.98] hover:bg-primary"
               style={{ color: '#ffffff' }}
             >
               Book a Free Consulting Session
@@ -562,9 +585,11 @@ export function Navbar() {
 
             {/* Mobile Menu Button */}
             <button
-              className="md:hidden cursor-pointer transition-transform duration-200 hover:scale-105"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              type="button"
+              className="relative z-10 cursor-pointer transition-transform duration-200 hover:scale-105 lg:hidden"
+              onClick={mobileMenuOpen ? closeMobileMenu : () => setMobileMenuOpen(true)}
               aria-label="Toggle navigation menu"
+              aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? (
                 <X className="w-6 h-6" />
@@ -579,8 +604,8 @@ export function Navbar() {
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className=" md:hidden p-4">
-          <div className="mb-3 flex items-center justify-between rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
+        <div ref={mobileMenuRef} className="relative z-50 p-4 lg:hidden">
+          <div className="relative z-10 mb-3 flex items-center justify-between rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
             <span className="text-sm font-semibold text-slate-700">Menu</span>
             <button
               type="button"
@@ -617,9 +642,10 @@ export function Navbar() {
               return (
                 <div key={item.label} className="rounded-2xl border border-slate-200">
                   <button
+                    type="button"
                     onClick={() => setActiveDropdown(isOpen ? null : item.label)}
                     aria-expanded={isOpen}
-                    className="flex w-full cursor-pointer items-center justify-between rounded-2xl px-4 py-3 text-left text-slate-700 transition-all duration-200 hover:-translate-y-0.5 hover:bg-slate-50"
+                    className="relative z-10 flex w-full cursor-pointer items-center justify-between rounded-2xl px-4 py-3 text-left text-slate-700 transition-all duration-200 hover:-translate-y-0.5 hover:bg-slate-50"
                   >
                     <span className={`font-medium ${isActive ? 'text-primary' : ''}`}>
                       {item.label}
@@ -631,7 +657,7 @@ export function Navbar() {
                     />
                   </button>
                   {isOpen && (
-                    <div className="dropdown-scrollbar max-h-[60vh] overflow-y-auto border-t border-slate-200 p-3">
+                    <div className="relative z-10 dropdown-scrollbar max-h-[60vh] overflow-y-auto border-t border-slate-200 p-3">
                       <div className="space-y-3">
                         {item.items.map((dropdownItem, index) => {
                           const currentImage = getRotatingImage(dropdownItem.image, index)
@@ -669,7 +695,12 @@ export function Navbar() {
                                   {dropdownItem.showDescription !== false && <p className="mt-1 text-sm leading-relaxed text-slate-600">{dropdownItem.description}</p>}
                                 </div>
                             )}
-                            {item.label !== 'Career' && (
+                            {dropdownItem.href ? (
+                              <div className="mt-auto flex w-full items-center justify-between border-t border-slate-100 px-4 py-3 text-sm font-semibold text-primary">
+                                <span>Explore</span>
+                                <ArrowUpRight className="h-4 w-4" />
+                              </div>
+                            ) : item.label !== 'Career' ? (
                               <button
                                 type="button"
                                 onClick={() => handleServiceConnect(dropdownItem.title)}
@@ -678,7 +709,7 @@ export function Navbar() {
                                 <span>Connect with us</span>
                                 <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                               </button>
-                            )}
+                            ) : null}
                           </>
                           )
 
