@@ -7,6 +7,7 @@ export type ParentWorkshop = {
   description: string
   image: string
   imageAlt: string
+  sourceNote: string
 }
 
 export const parentWorkshops: ParentWorkshop[] = [
@@ -19,6 +20,7 @@ export const parentWorkshops: ParentWorkshop[] = [
     description: "Understanding the early developmental years and how parents can consciously create a positive environment that influences a child's beliefs, emotional patterns, behaviour, and overall development.",
     image: '/parent-toddler.png',
     imageAlt: 'A mother reading with her toddler at home',
+    sourceNote: 'The supplied source provides this workshop description and age range. It does not provide separate learning objectives or activities for this topic.',
   },
   {
     slug: 'parenting-young-minds-identify-reflect-connect',
@@ -29,6 +31,7 @@ export const parentWorkshops: ParentWorkshop[] = [
     description: 'Helping parents understand the emotional, behavioural, and developmental needs of children during the growing years while developing healthier communication and parenting approaches.',
     image: '/parent-young-minds.png',
     imageAlt: 'A parent listening to her child indoors at a table',
+    sourceNote: 'The supplied source provides this workshop description and age range. It does not provide separate learning objectives or activities for this topic.',
   },
   {
     slug: 'parenting-the-new-age-child',
@@ -39,6 +42,7 @@ export const parentWorkshops: ParentWorkshop[] = [
     description: "Understanding teenagers in today's rapidly changing world, strengthening parent-child communication, managing emotional challenges, and building a supportive relationship based on trust and understanding.",
     image: '/parent-new-age.png',
     imageAlt: 'A parent listening to her teenage child indoors',
+    sourceNote: 'The supplied source provides this workshop description and age range. It does not provide separate learning objectives or activities for this topic.',
   },
 ]
 
