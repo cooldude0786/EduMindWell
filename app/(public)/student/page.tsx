@@ -2,63 +2,20 @@ import Image from 'next/image'
 import Link from 'next/link'
 import {
   ArrowRight,
-  Brain,
   HeartHandshake,
   Lightbulb,
-  RefreshCw,
-  ShieldCheck,
-  Sparkles,
   Target,
   Users,
 } from 'lucide-react'
+import { studentWorkshops } from '@/lib/student-workshops'
 
 const workshopPrice = '₹3,000 per student'
 
-const workshops = [
-  {
-    icon: Target,
-    title: 'Time Management and Goal Setting',
-    description: 'Helping students manage time, set meaningful goals, prioritise tasks, and build supportive habits.',
-    slug: 'time-management-goal-setting',
-    color: 'bg-blue-50 text-blue-700',
-  },
-  {
-    icon: Sparkles,
-    title: 'Personality Development',
-    description: 'Confidence, communication, and self-awareness.',
-    slug: 'personality-development',
-    color: 'bg-indigo-50 text-indigo-700',
-  },
-  {
-    icon: ShieldCheck,
-    title: 'Managing Exam Stress',
-    description: 'Healthy coping strategies and exam confidence.',
-    slug: 'managing-exam-stress',
-    color: 'bg-cyan-50 text-cyan-700',
-  },
-  {
-    icon: Brain,
-    title: 'Emotional Intelligence',
-    description: 'Emotional awareness, empathy, and relationships.',
-    slug: 'emotional-intelligence',
-    color: 'bg-violet-50 text-violet-700',
-  },
-  {
-    icon: RefreshCw,
-    title: 'Resilience Building',
-    description: 'Adaptability and learning from setbacks.',
-    slug: 'resilience-building',
-    color: 'bg-sky-50 text-sky-700',
-  },
-  {
-    icon: Lightbulb,
-    title: 'Building Emotional Resilience – Shifting from Victim to Victor Mindset',
-    description: 'Identifying unhelpful thought patterns, taking ownership of responses, and developing emotional strength.',
-    slug: 'building-emotional-resilience-shifting-from-victim-to-victor-mindset',
-    color: 'bg-amber-50 text-amber-700',
-  },
-]
-
+const workshops = studentWorkshops.map((workshop) => ({
+  ...workshop,
+  icon: Target,
+  color: 'bg-blue-50 text-blue-700',
+}))
 export const metadata = {
   title: 'Student Mindset Workshops | EduMindWell',
   description:
