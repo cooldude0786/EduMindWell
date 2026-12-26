@@ -86,6 +86,15 @@ export function HeroSection() {
                 View Student Dashboard
               </a>
             </Button>
+            <Button
+              asChild
+              variant="outline"
+              className="h-auto border border-primary bg-transparent text-primary px-8 py-4 rounded-xl text-button font-button hover:bg-primary/5 transition-colors"
+            >
+              <a href="#workshops">
+                Mindset Workshops
+              </a>
+            </Button>
           </div>
           {/* Body Text */}
           <p
@@ -145,12 +154,14 @@ export function HeroSection() {
             >
               <span className="font-bold text-primary">Career</span>
             </div>
-            <div
+            <a
+              href="#workshops"
+              aria-label="Explore Mindset Workshops"
               className="absolute bottom-6 right-6 flex h-32 w-32 items-center justify-center rounded-full border-4 border-secondary bg-white shadow-xl animate-bounce sm:h-36 sm:w-36 md:bottom-0 md:right-1/4 md:h-48 md:w-48"
               style={{ animationDuration: '5s' }}
             >
               <span className="font-bold text-secondary">Mindset</span>
-            </div>
+            </a>
             <div
               className="absolute bottom-0 left-6 flex h-32 w-32 items-center justify-center rounded-full border-4 border-on-tertiary-container bg-white shadow-xl animate-bounce sm:h-36 sm:w-36 md:left-auto md:right-0 md:top-1/3 md:h-48 md:w-48"
               style={{ animationDuration: '6s' }}

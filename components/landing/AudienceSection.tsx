@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
 import { ArrowRight, BookOpen, Users, Briefcase } from 'lucide-react'
 import { AUDIENCE_CARDS, WORKSHOP_MEDIA } from '@/lib/landing-constants'
 
@@ -99,12 +100,12 @@ export function AudienceSection() {
                 <p className="text-body-md text-on-surface-variant px-2">
                   {card.description}
                 </p>
-                <a
-                  href="#"
+                <Link
+                  href={card.href}
                   className={`${card.bgColor} font-bold inline-flex items-center gap-2 mt-4 hover:gap-3 transition-all`}
                 >
                   {card.linkText} <ArrowRight className="w-4 h-4" />
-                </a>
+                </Link>
               </div>
             )
           })}

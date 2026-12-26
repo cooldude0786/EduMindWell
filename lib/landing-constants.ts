@@ -25,7 +25,7 @@ export const NAV_LINKS: NavigationLink[] = [
   { label: 'Home', href: '#hero', id: 'hero' },
   { label: 'Approach', href: '#approach', id: 'approach' },
   // { label: 'Career', href: '#career', id: 'career' },
-  // { label: 'Workshops', href: '#workshops', id: 'workshops' },
+  { label: 'Workshops', href: '#workshops', id: 'workshops' },
   { label: 'Gallery', href: '#gallery', id: 'gallery' },
   { label: 'testimonial', href: '#stories', id: 'stories' },
   { label: 'experts', href: '#wellness', id: 'wellness' },
@@ -191,6 +191,7 @@ export const AUDIENCE_CARDS: AudienceCard[] = [
     description:
       'Time management, goal setting, personality development, exam stress, confidence, emotional intelligence, and resilience.',
     linkText: "I'm a Student",
+    href: '/student',
     gradient: 'from-blue-400 to-indigo-600',
     overlayColor: 'bg-primary/40 group-hover:bg-primary/50',
     bgColor: 'text-primary',
@@ -202,6 +203,7 @@ export const AUDIENCE_CARDS: AudienceCard[] = [
     description:
       'Parenting guidance for toddler age 2 to 6, young minds 7 to 12, and the new-age child 13 to 17.',
     linkText: "I'm a Parent",
+    href: '/parent',
     gradient: 'from-emerald-400 to-teal-600',
     overlayColor: 'bg-secondary/40 group-hover:bg-secondary/50',
     bgColor: 'text-secondary',
@@ -213,6 +215,7 @@ export const AUDIENCE_CARDS: AudienceCard[] = [
     description:
       'Classroom management without stress, emotional intelligence, relationship skills, team bonding, resilience, limiting beliefs, and goal achievement.',
     linkText: "I'm a Teacher / Professional",
+    href: '/professional',
     gradient: 'from-orange-400 to-red-600',
     overlayColor: 'bg-on-tertiary-container/40 group-hover:bg-on-tertiary-container/50',
     bgColor: 'text-on-tertiary-container',

@@ -314,6 +314,15 @@ export function Navbar() {
       return activeAnchorId === item.id
     }
 
+    if (item.id === 'workshops') {
+      return (
+        pathname === '/workshops'
+        || pathname.startsWith('/student')
+        || pathname.startsWith('/parent')
+        || pathname.startsWith('/professional')
+      )
+    }
+
     return false
   }
 

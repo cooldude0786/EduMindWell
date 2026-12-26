@@ -41,6 +41,7 @@ export interface AudienceCard {
   icon: string
   description: string
   linkText: string
+  href: string
   gradient: string
   overlayColor: string
   bgColor: string
